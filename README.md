@@ -1,6 +1,6 @@
 # The Top Achievers Radio
 
-Static frontend for **https://radio.thetopachievers.org**, built with **React + Vite + TypeScript + Tailwind CSS** and pre-rendered with `vite-react-ssg` for custom-domain deployment on GitHub Pages.
+Static frontend for **https://radio.thetopachievers.org**, built with **React + Vite + TypeScript + Tailwind CSS** and pre-rendered with `vite-react-ssg` for custom-domain deployment.
 
 ## Key Configuration
 - **Domain**: `radio.thetopachievers.org` (`CNAME`, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, `src/site.config.json`)
