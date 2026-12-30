@@ -2,7 +2,7 @@
 
 Static frontend for **https://radio.thetopachievers.org**, built with **React + Vite + TypeScript + Tailwind CSS** and pre-rendered with `vite-react-ssg` for custom-domain deployment.
 
-## Key Configuration
+## Key Configuration 
 - **Domain**: `radio.thetopachievers.org` (`CNAME`, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, `src/site.config.json`)
 - **Live stream endpoint**: Update `LIVE_STREAM_URL` in `src/data/radioData.ts`
 - **Station data**: 22 shows, weekly schedule, 10 podcast series, 3 feature notes, genres, and playlists live in `src/data/radioData.ts`
