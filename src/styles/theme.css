@@ -1,0 +1,149 @@
+/* The Top Achievers Radio — Record Wall Tokens */
+:root {
+  --ink: #17181c;
+  --ink-soft: rgba(23, 24, 28, 0.46);
+  --ink-muted: rgba(23, 24, 28, 0.64);
+  --ink-hairline: rgba(23, 24, 28, 0.12);
+  --wall: #ffffff;
+  --page-bg: #e9e9ec;
+  --surface-subtle: #f4f4f6;
+  --ease-wall: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-unfold: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  /* Legacy alias mapping so existing utility classes align */
+  --bg: 240 8% 92%;
+  --surface: 0 0% 100%;
+  --text: 228 10% 10%;
+  --heading: 228 10% 10%;
+  --forest: 228 10% 10%;
+  --forest-surface: 228 10% 15%;
+  --muted: 228 6% 42%;
+  --stroke: 228 8% 86%;
+  --accent: 228 10% 10%;
+  --accent-light: 228 8% 24%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eq-bar-1 {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes eq-bar-2 {
+  0%, 100% { transform: scaleY(0.75); }
+  50% { transform: scaleY(0.32); }
+}
+
+@keyframes eq-bar-3 {
+  0%, 100% { transform: scaleY(0.42); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes eq-bar-4 {
+  0%, 100% { transform: scaleY(0.85); }
+  50% { transform: scaleY(0.25); }
+}
+
+@keyframes sleeve-unfold {
+  0% {
+    opacity: 0.92;
+    filter: brightness(0.7);
+    transform: translate3d(var(--start-x, 0px), var(--start-y, 0px), 0)
+      scale(var(--start-sx, 0.067), var(--start-sy, 0.41)) rotate(var(--start-rot, 0deg));
+  }
+  48% {
+    opacity: 1;
+    filter: brightness(0.92);
+    transform: translate3d(calc(var(--start-x, 0px) * 0.22), -14px, 0)
+      scale(0.26, 0.94) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translate3d(0px, 0px, 0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes sleeve-fold-back {
+  0% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translate3d(0px, 0px, 0) scale(1, 1) rotate(0deg);
+  }
+  52% {
+    opacity: 1;
+    filter: brightness(0.9);
+    transform: translate3d(calc(var(--start-x, 0px) * 0.24), -12px, 0)
+      scale(0.26, 0.92) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(0.7);
+    transform: translate3d(var(--start-x, 0px), var(--start-y, 0px), 0)
+      scale(var(--start-sx, 0.067), var(--start-sy, 0.41)) rotate(var(--start-rot, 0deg));
+  }
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 1.8s linear infinite;
+}
+
+.eq-playing .eq-b1 { animation: eq-bar-1 0.62s ease-in-out infinite; }
+.eq-playing .eq-b2 { animation: eq-bar-2 0.48s ease-in-out infinite; }
+.eq-playing .eq-b3 { animation: eq-bar-3 0.72s ease-in-out infinite; }
+.eq-playing .eq-b4 { animation: eq-bar-4 0.56s ease-in-out infinite; }
+
+.sleeve-enter {
+  animation: sleeve-unfold 0.82s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+
+.sleeve-exit {
+  animation: sleeve-fold-back 0.52s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+
+/* Horizontal shelf scroll container for narrow/phone screens */
+.shelf-scroll::-webkit-scrollbar {
+  display: none;
+}
+.shelf-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vinyl-spinning {
+    animation: none !important;
+  }
+  .sleeve-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: translate3d(0px, 0px, 0) scale(1, 1) !important;
+  }
+  .sleeve-exit {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}

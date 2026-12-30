@@ -1,11 +1,26 @@
-<div align="center">
+# The Top Achievers Radio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static frontend for **https://radio.thetopachievers.org**, built with **React + Vite + TypeScript + Tailwind CSS** and pre-rendered with `vite-react-ssg` for custom-domain deployment on GitHub Pages.
 
-  <h1>Built with AI Studio</h2>
+## Key Configuration
+- **Domain**: `radio.thetopachievers.org` (`CNAME`, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, `src/site.config.json`)
+- **Live stream endpoint**: Update `LIVE_STREAM_URL` in `src/data/radioData.ts`
+- **Station data**: 22 shows, weekly schedule, 10 podcast series, 3 feature notes, genres, and playlists live in `src/data/radioData.ts`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Commands
+```bash
+# Local development (port 3000)
+npm run dev
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+# Type-check
+npm run lint
 
-</div>
+# Production static build (outputs to dist/ with CNAME, .nojekyll, 404.html)
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Deployment (GitHub Pages)
+Pushing to `main` runs `.github/workflows/deploy.yml`, builds `dist/`, preserves `CNAME` (`radio.thetopachievers.org`) and `.nojekyll`, and deploys to GitHub Pages. Point your DNS `CNAME` record for `radio` to `<your-github-username>.github.io`.

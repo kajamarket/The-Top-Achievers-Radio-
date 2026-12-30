@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme {
+  --font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --color-ink: #17181c;
+  --color-ink-soft: rgba(23, 24, 28, 0.46);
+  --color-wall: #ffffff;
+  --color-page-bg: #e9e9ec;
+
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-heading: hsl(var(--heading));
+  --color-forest: hsl(var(--forest));
+  --color-forest-surface: hsl(var(--forest-surface));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+  --color-accent-light: hsl(var(--accent-light));
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #e9e9ec;
+  color: #17181c;
+}
+
+body {
+  background-color: #e9e9ec;
+  color: #17181c;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #17181c;
+  color: #ffffff;
+}

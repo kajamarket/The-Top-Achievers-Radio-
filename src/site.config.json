@@ -1,0 +1,26 @@
+{
+  "name": "The Top Achievers Radio",
+  "domain": "radio.thetopachievers.org",
+  "slug": "topachievers-radio",
+  "wpApiUrl": "",
+  "tagline": "Welcome To Our Online Radio!",
+  "description": "The Top Achievers Radio is a Christian online radio station broadcasting worship, Bible teaching, prayer, gospel music, and inspiring conversation around the clock.",
+  "heroEyebrow": "THE TOP ACHIEVERS RADIO",
+  "heroTitle": "Welcome To Our Online Radio!",
+  "heroRoles": ["Listener", "Believer", "Worshipper", "Achiever"],
+  "heroSentence": "Tune in anytime, anywhere.",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Programs", "href": "/programs/" },
+    { "label": "Live Stream", "href": "/live-stream/" },
+    { "label": "Schedule", "href": "/schedule/" },
+    { "label": "Archives", "href": "/archives/" }
+  ],
+  "social": [
+    { "label": "The Top Achievers", "href": "https://thetopachievers.org/" }
+  ],
+  "contactEmail": "radio@thetopachievers.org",
+  "defaultOgImage": "https://thetopachievers.org/img/top.png",
+  "stats": []
+}
