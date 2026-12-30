@@ -1,7 +1,28 @@
-import rawPosts from '../generated/posts.json';
 import { BlogPost, PostCategory } from '../types/blog';
+import { FEATURE_POSTS } from './radioData';
 
-export const posts: BlogPost[] = rawPosts as BlogPost[];
+const DEFAULT_CATEGORY: PostCategory = {
+  name: 'Station Notes',
+  slug: 'station-notes',
+};
+
+export const posts: BlogPost[] = FEATURE_POSTS.map((post, idx) => ({
+  id: idx + 1,
+  slug: post.slug,
+  title: post.title,
+  excerpt: post.excerpt,
+  contentHtml: post.content.map((p) => `<p>${p}</p>`).join('\n'),
+  date: '2026-11-30T00:00:00Z',
+  modified: '2026-11-30T00:00:00Z',
+  author: post.author,
+  featuredImage: {
+    url: post.coverUrl,
+    alt: post.title,
+  },
+  categories: [DEFAULT_CATEGORY],
+  tags: ['Radio', 'The Top Achievers'],
+  readingTime: parseInt(post.readingTime, 10) || 3,
+}));
 
 export function getAllPosts(): BlogPost[] {
   return posts;
