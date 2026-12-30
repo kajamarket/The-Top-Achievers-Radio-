@@ -11,10 +11,16 @@ export const BRAND = {
 export const FAVICON_URL = BRAND.favicon;
 
 /**
- * Configure your live Icecast / Shoutcast / HLS audio stream URL here.
- * Left as the required placeholder until your broadcast endpoint is ready.
+ * Live broadcast stream URLs (Zeno.fm).
+ * Main direct stream is used for all in-browser audio playback.
  */
-export const LIVE_STREAM_URL = '[LIVE_STREAM_URL]';
+export const LIVE_STREAM_URL = 'https://stream.zeno.fm/7wj35elmrravv';
+
+export const STREAM_PLAYLIST_URLS = {
+  direct: 'https://stream.zeno.fm/7wj35elmrravv',
+  m3u: 'https://stream.zeno.fm/7wj35elmrravv.m3u',
+  pls: 'https://stream.zeno.fm/7wj35elmrravv.pls',
+};
 
 export const isLiveStreamConfigured = (url = LIVE_STREAM_URL): boolean => {
   return Boolean(url) && !url.includes('[LIVE_STREAM_URL]') && /^https?:\/\//i.test(url);
@@ -163,8 +169,8 @@ const JUST_MUSIC_EPISODES: ShowEpisode[] = Array.from({ length: 7 }, (_, i) => {
   return {
     id: `jm-${num}`,
     title: `Just Music Selection ${i + 1}`,
-    url: `https://radio.thetopachievers.org/wp-content/uploads/2024/07/AUD-20240727-WA00${num}.mp3`,
-    date: 'July 27, 2024',
+    url: LIVE_STREAM_URL,
+    date: 'Live Stream',
   };
 });
 
@@ -574,7 +580,17 @@ export const SHOWS: RadioShow[] = RAW_SHOWS.map((show, idx) => {
     about: show.about,
     callIn: show.callIn || BRAND.callInLine,
     playlistSlugs: show.playlistSlugs || [],
-    episodes: show.episodes || [],
+    episodes:
+      show.episodes && show.episodes.length > 0
+        ? show.episodes
+        : [
+            {
+              id: `${show.slug}-live`,
+              title: `${show.title} — Live Stream`,
+              url: LIVE_STREAM_URL,
+              date: 'Live Stream',
+            },
+          ],
   };
 });
 

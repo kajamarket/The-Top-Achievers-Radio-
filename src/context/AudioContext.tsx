@@ -163,7 +163,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       audio.load();
       setIsPlaying(false);
       setIsLoading(false);
-      setError('Live stream URL is pending setup ([LIVE_STREAM_URL]).');
+      setError('Live stream URL is not available right now.');
       return;
     }
 
@@ -267,7 +267,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
 
     if (mode === 'live' && !liveConfigured) {
-      setError('Live stream URL is pending setup ([LIVE_STREAM_URL]).');
+      setError('Live stream URL is not available right now.');
       return;
     }
 

@@ -4,7 +4,7 @@ import { Play, Pause, Volume2, VolumeX, Radio, ArrowRight } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { useAudio } from '../context/AudioContext';
 import { Equalizer, SafeCoverImage } from '../components/RadioBrand';
-import { BRAND, LIVE_STREAM_URL, getCurrentScheduledShow } from '../data/radioData';
+import { BRAND, STREAM_PLAYLIST_URLS, getCurrentScheduledShow } from '../data/radioData';
 
 export const LiveStreamPage: React.FC = () => {
   const {
@@ -134,16 +134,39 @@ export const LiveStreamPage: React.FC = () => {
               </span>
             </div>
 
+            {/* Alternate External Stream Formats */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 font-mono text-[10px] uppercase tracking-[0.08em] text-[#17181c]/55">
+              <span>External players:</span>
+              <a
+                href={STREAM_PLAYLIST_URLS.direct}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#17181c] underline underline-offset-4 hover:opacity-70"
+              >
+                Direct ↗
+              </a>
+              <a
+                href={STREAM_PLAYLIST_URLS.m3u}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#17181c] underline underline-offset-4 hover:opacity-70"
+              >
+                M3U ↗
+              </a>
+              <a
+                href={STREAM_PLAYLIST_URLS.pls}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#17181c] underline underline-offset-4 hover:opacity-70"
+              >
+                PLS ↗
+              </a>
+            </div>
+
             {/* Status / Error Feedback */}
             {!liveConfigured && (
               <div className="border border-[#17181c]/15 bg-[#f4f4f6] rounded-[4px] p-4 text-[12.5px] text-[#17181c]/75 leading-relaxed">
-                <strong className="font-semibold text-[#17181c]">Stream endpoint placeholder:</strong>{' '}
-                Set <code className="font-mono text-[11px]">{LIVE_STREAM_URL}</code> in{' '}
-                <code className="font-mono text-[11px]">src/data/radioData.ts</code> to your live Icecast/Shoutcast or MP3 stream URL to activate live audio. In the meantime, you can play real archived tracks from{' '}
-                <Link to="/show/just-music/" className="underline underline-offset-2 text-[#17181c]">
-                  Just Music
-                </Link>
-                .
+                Live stream URL is currently unavailable. Please try again later.
               </div>
             )}
 

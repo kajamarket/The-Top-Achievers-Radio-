@@ -314,7 +314,7 @@ export const ShowDetailPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#17181c]/55 hover:text-[#17181c] shrink-0"
                     >
-                      MP3 ↗
+                      Stream ↗
                     </a>
                   </div>
                 );
